@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trinethra | Supervisor Feedback Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="logo-eye">👁️</span>
+                <h1>Trinethra</h1>
+                <span class="badge">Supervisor Module</span>
+            </div>
+            <div class="header-actions">
+                <p class="user-role">Psychology Intern Dashboard</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>New Analysis</h2>
+                        <p>Paste the supervisor transcript below to generate a draft assessment.</p>
+                    </div>
+                    <textarea id="transcriptInput" placeholder="Enter transcript here..."></textarea>
+                    <div class="actions">
+                        <div class="samples">
+                            <span>Test with sample:</span>
+                            <button class="btn-secondary" onclick="loadSample(0)">Karthik</button>
+                            <button class="btn-secondary" onclick="loadSample(1)">Meena</button>
+                            <button class="btn-secondary" onclick="loadSample(2)">Anil</button>
+                        </div>
+                        <button id="runBtn" class="btn-primary">
+                            <span class="btn-text">Run Analysis</span>
+                            <div class="spinner hidden"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="draftDisclaimer" class="disclaimer-card">
+                    <div class="icon">⚠️</div>
+                    <div class="content">
+                        <h3>AI-Generated Draft</h3>
+                        <p>This analysis is produced by an AI. It is intended as a draft to assist your judgment, not replace it. Please review all scores and evidence carefully before finalization.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-grid">
+                    <!-- Score Card -->
+                    <div class="card score-card">
+                        <div class="card-header">
+                            <h3>Assessment Score</h3>
+                        </div>
+                        <div class="score-display">
+                            <div id="scoreValue" class="score-number">?</div>
+                            <div class="score-info">
+                                <div id="scoreLabel" class="score-label">Loading...</div>
+                                <div id="scoreBand" class="score-band">Band</div>
+                            </div>
+                        </div>
+                        <p id="scoreJustification" class="justification-text"></p>
+                        <div class="confidence-tag">Confidence: <span id="confidenceValue">-</span></div>
+                    </div>
+
+                    <!-- KPI Mapping -->
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <h3>KPI Impact</h3>
+                        </div>
+                        <div id="kpiList" class="kpi-list">
+                            <!-- KPIs will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Evidence -->
+                    <div class="card evidence-card">
+                        <div class="card-header">
+                            <h3>Extracted Evidence</h3>
+                        </div>
+                        <div id="evidenceList" class="evidence-list">
+                            <!-- Evidence items injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Gaps & Follow-up -->
+                    <div class="card gap-card">
+                        <div class="card-header">
+                            <h3>Gap Analysis & Next Steps</h3>
+                        </div>
+                        <div class="gap-container">
+                            <h4>Identified Gaps</h4>
+                            <div id="gapList" class="gap-list"></div>
+                            
+                            <h4>Suggested Follow-up Questions</h4>
+                            <div id="followUpList" class="follow-up-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
